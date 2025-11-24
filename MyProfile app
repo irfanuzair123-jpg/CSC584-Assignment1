@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>My Personal Profile</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #e0f7fa;
+                margin: 50px;
+            }
+            .container {
+                background-color: white;
+                width: 50%;
+                margin: 0 auto;
+                padding: 20px;
+                border: 1px solid #ccc;
+                border-radius: 10px;
+            }
+            h1 {
+                text-align: center;
+                color: #006064;
+                border-bottom: 2px solid #006064;
+                padding-bottom: 10px;
+            }
+            .form-row {
+                margin-bottom: 15px;
+            }
+            label {
+                display: block;
+                font-weight: bold;
+                margin-bottom: 5px;
+            }
+            input[type="text"], input[type="email"], textarea {
+                width: 95%;
+                padding: 8px;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+            }
+            .btn-submit {
+                background-color: #00838f;
+                color: white;
+                padding: 10px 20px;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                width: 100%;
+                font-size: 16px;
+            }
+            .btn-submit:hover {
+                background-color: #006064;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>Student Registration</h1>
+            
+            <form action="ProfileServlet" method="POST">
+                
+                <div class="form-row">
+                    <label>Name:</label>
+                    <input type="text" name="fullname" required>
+                </div>
+
+                <div class="form-row">
+                    <label>Student ID:</label>
+                    <input type="text" name="studentid" required>
+                </div>
+
+                <div class="form-row">
+                    <label>Program:</label>
+                    <input type="text" name="program" required>
+                </div>
+
+                <div class="form-row">
+                    <label>Email:</label>
+                    <input type="email" name="email" required>
+                </div>
+
+                <div class="form-row">
+                    <label>Hobbies:</label>
+                    <input type="text" name="hobbies">
+                </div>
+
+                <div class="form-row">
+                    <label>Self Introduction:</label>
+                    <textarea name="intro" rows="4"></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Submit Profile</button>
+                
+            </form>
+        </div>
+    </body>
+</html>
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <title>Profile Created</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f5f5f5;
+                text-align: center;
+                padding-top: 30px;
+            }
+            .result-box {
+                width: 60%;
+                margin: 0 auto;
+                background: white;
+                padding: 20px;
+                border: 1px solid #ddd;
+                box-shadow: 5px 5px 10px #aaa;
+            }
+            h2 {
+                color: #333;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 20px;
+            }
+            td {
+                padding: 10px;
+                border-bottom: 1px solid #eee;
+                text-align: left;
+            }
+            .label-col {
+                font-weight: bold;
+                width: 30%;
+                background-color: #f9f9f9;
+                color: #555;
+            }
+            .footer-link {
+                display: block;
+                margin-top: 20px;
+                color: blue;
+                text-decoration: none;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="result-box">
+            <h2>My Student Profile</h2>
+            <hr>
+            
+            <table>
+                <tr>
+                    <td class="label-col">Full Name</td>
+                    <td>${d_name}</td>
+                </tr>
+                <tr>
+                    <td class="label-col">Student ID</td>
+                    <td>${d_id}</td>
+                </tr>
+                <tr>
+                    <td class="label-col">Program</td>
+                    <td>${d_program}</td>
+                </tr>
+                <tr>
+                    <td class="label-col">Email</td>
+                    <td>${d_email}</td>
+                </tr>
+                <tr>
+                    <td class="label-col">Hobbies</td>
+                    <td>${d_hobbies}</td>
+                </tr>
+                <tr>
+                    <td class="label-col">Introduction</td>
+                    <td>${d_intro}</td>
+                </tr>
+            </table>
+            
+            <a href="index.html" class="footer-link">Go Back / Edit</a>
+        </div>
+    </body>
+</html>
+
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.student;
+
+import java.io.IOException;
+import java.io.PrintWriter;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+/**
+ *
+ * @author Chipz
+ */
+@WebServlet(name = "ProfileServlet", urlPatterns = {"/ProfileServlet"})
+public class ProfileServlet extends HttpServlet {
+
+    /**
+     * Processes requests for both HTTP <code>GET</code> and <code>POST</code>
+     * methods.
+     *
+     * @param request servlet request
+     * @param response servlet response
+     * @throws ServletException if a servlet-specific error occurs
+     * @throws IOException if an I/O error occurs
+     */
+    protected void processRequest(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType("text/html;charset=UTF-8");
+        try (PrintWriter out = response.getWriter()) {
+            /* TODO output your page here. You may use following sample code. */
+            out.println("<!DOCTYPE html>");
+            out.println("<html>");
+            out.println("<head>");
+            out.println("<title>Servlet ProfileServlet</title>");            
+            out.println("</head>");
+            out.println("<body>");
+            out.println("<h1>Servlet ProfileServlet at " + request.getContextPath() + "</h1>");
+            out.println("</body>");
+            out.println("</html>");
+        }
+    }
+
+    // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">
+    /**
+     * Handles the HTTP <code>GET</code> method.
+     *
+     * @param request servlet request
+     * @param response servlet response
+     * @throws ServletException if a servlet-specific error occurs
+     * @throws IOException if an I/O error occurs
+     */
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        processRequest(request, response);
+    }
+
+    /**
+     * Handles the HTTP <code>POST</code> method.
+     *
+     * @param request servlet request
+     * @param response servlet response
+     * @throws ServletException if a servlet-specific error occurs
+     * @throws IOException if an I/O error occurs
+     */
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        processRequest(request, response);
+    }
+
+    /**
+     * Returns a short description of the servlet.
+     *
+     * @return a String containing servlet description
+     */
+    @Override
+    public String getServletInfo() {
+        return "Short description";
+    }// </editor-fold>
+
+}
